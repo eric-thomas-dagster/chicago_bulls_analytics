@@ -1,0 +1,6 @@
+type: dagster_dbt.DbtProjectComponent
+
+attributes:
+  # project_root resolves to the directory containing pyproject.toml.
+  # profiles.yml selects duckdb (demo) or snowflake (prod) via DBT_TARGET env var.
+  project: "{{ project_root }}/dbt"

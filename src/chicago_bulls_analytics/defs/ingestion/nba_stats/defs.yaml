@@ -1,0 +1,23 @@
+# Resources injected into the BullsNBAStatsIngestion asset (all modes):
+#   warehouse — demo mode generates mock box score rows and writes them to DuckDB;
+#               real mode fetches from stats.nba.com and writes to Snowflake.
+
+type: chicago_bulls_analytics.components.bulls_nba_stats_ingestion.BullsNBAStatsIngestion
+
+attributes:
+  asset_key:        ["raw", "nba_player_stats"]
+  season:           "2024-25"
+  # team_id defaults to the Chicago Bulls NBA team ID (1610612741) in the component
+  warehouse_table:  nba_player_stats
+  warehouse_schema: raw
+  demo_mode:        true           # set to false and ensure network access to stats.nba.com in prod
+  tags:
+    domain: player-performance
+    tier: raw
+  owners:
+    - analytics-engineering@bulls.com
+  description: >
+    Per-player, per-game box score stats pulled directly from the NBA Stats API.
+    Demonstrates Dagster-native API ingestion as a lightweight alternative to a
+    Fivetran connector for data sources with accessible public APIs.
+    Feeds fct_player_performance downstream.

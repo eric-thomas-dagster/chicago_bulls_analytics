@@ -1,0 +1,49 @@
+# Resources injected into BullsHightouchSync assets:
+#   hightouch — only required when demo_mode: false. Demo mode returns an asset
+#               with no ``hightouch`` parameter so Dagster never injects it.
+#               The resource is registered in resources.py so it is available
+#               when switching to production without changing this file.
+
+type: chicago_bulls_analytics.components.bulls_hightouch_sync.BullsHightouchSync
+
+attributes:
+  sync_id:   ht-sync-fans-001
+  demo_mode: true
+  asset:
+    key:        hightouch_fan_segments_to_crm
+    group_name: activation
+    kinds:      [hightouch, salesforce]
+    tags:
+      domain: fan-engagement
+      tier: activation
+    owners:
+      - analytics-engineering@bulls.com
+    deps:
+      - "marts/fct_fan_segments"
+    description: >
+      Pushes GOLD and PLATINUM fan segments to Salesforce Contact via Hightouch.
+      Sales reps see live RFM segment tags, spend totals, and games-attended counts
+      directly on every CRM contact record.
+
+---
+
+type: chicago_bulls_analytics.components.bulls_hightouch_sync.BullsHightouchSync
+
+attributes:
+  sync_id:   ht-sync-players-001
+  demo_mode: true
+  asset:
+    key:        hightouch_player_availability_to_crm
+    group_name: activation
+    kinds:      [hightouch, salesforce]
+    tags:
+      domain: player-performance
+      tier: activation
+    owners:
+      - analytics-engineering@bulls.com
+    deps:
+      - "marts/dim_players"
+    description: >
+      Syncs current player injury and availability status to a Salesforce custom
+      object (BullsPlayerStatus__c) used by the premium hospitality and partner
+      teams. Suite holders and sponsors always see the latest lineup news.

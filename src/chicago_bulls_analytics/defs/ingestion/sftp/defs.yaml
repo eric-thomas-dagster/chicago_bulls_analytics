@@ -1,0 +1,65 @@
+# Resources injected into every BullsSFTPIngestion asset (all modes):
+#   sftp      — demo resource returns None → falls back to mock data
+#   s3        — demo resource is a no-op returning a fake S3 URI
+#   warehouse — writes generated or real rows to DuckDB (demo) / Snowflake (prod)
+
+type: chicago_bulls_analytics.components.bulls_sftp_ingestion.BullsSFTPIngestion
+
+attributes:
+  asset_key: ["raw", "player_tracking"]
+  feed_name: second_spectrum_player_tracking
+  sftp_remote_path: second_spectrum
+  warehouse_table: player_tracking
+  warehouse_schema: raw
+  s3_prefix: "raw/second_spectrum/player_tracking/"
+  description: >
+    Second Spectrum optical tracking data — player/ball positions, velocity,
+    and distance covered per possession, per game. Delivered daily via SFTP.
+  demo_mode: true
+  tags:
+    domain: player-performance
+    tier: raw
+  owners:
+    - analytics-engineering@bulls.com
+
+---
+
+type: chicago_bulls_analytics.components.bulls_sftp_ingestion.BullsSFTPIngestion
+
+attributes:
+  asset_key: ["raw", "injury_reports"]
+  feed_name: injury_reports
+  sftp_remote_path: injury_reports
+  warehouse_table: injury_reports
+  warehouse_schema: raw
+  s3_prefix: "raw/injury_reports/"
+  description: >
+    Official NBA player injury and availability reports submitted daily by the
+    Bulls medical staff. Consumed by dim_players and the pre-game availability sync.
+  demo_mode: true
+  tags:
+    domain: player-performance
+    tier: raw
+  owners:
+    - analytics-engineering@bulls.com
+
+---
+
+type: chicago_bulls_analytics.components.bulls_sftp_ingestion.BullsSFTPIngestion
+
+attributes:
+  asset_key: ["raw", "game_schedule"]
+  feed_name: game_schedule
+  sftp_remote_path: nba
+  warehouse_table: game_schedule
+  warehouse_schema: raw
+  s3_prefix: "raw/game_schedule/"
+  description: >
+    Official NBA game schedule for the 2024-25 season. Full-refresh on every
+    run to pick up schedule changes (postponements, rescheduled games).
+  demo_mode: true
+  tags:
+    domain: game-operations
+    tier: raw
+  owners:
+    - analytics-engineering@bulls.com

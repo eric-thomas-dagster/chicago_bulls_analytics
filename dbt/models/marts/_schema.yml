@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_players
+    description: >
+      One row per Bulls roster player with current availability status
+      and season tracking averages.
+    columns:
+      - name: player_id
+        tests: [not_null, unique]
+      - name: current_availability_status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ACTIVE', 'QUESTIONABLE', 'DOUBTFUL', 'OUT', 'G-LEAGUE']
+      - name: is_available
+        tests: [not_null]
+
+  - name: dim_games
+    description: >
+      One row per game on the Bulls schedule with ticket revenue summary.
+    columns:
+      - name: game_id
+        tests: [not_null, unique]
+      - name: game_date
+        tests: [not_null]
+      - name: home_team
+        tests: [not_null]
+      - name: away_team
+        tests: [not_null]
+
+  - name: fct_player_performance
+    description: Per-player, per-game tracking-based performance metrics.
+    columns:
+      - name: player_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_players')
+              field: player_id
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_games')
+              field: game_id
+      - name: total_miles
+        tests: [not_null]
+      - name: avg_speed_mph
+        tests: [not_null]
+
+  - name: fct_game_stats
+    description: Team-level tracking stats aggregated per game.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('dim_games')
+              field: game_id
+
+  - name: fct_ticket_revenue
+    description: Ticket revenue broken down by game, section, and channel.
+    columns:
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_games')
+              field: game_id
+      - name: total_revenue
+        tests: [not_null]
+      - name: tickets_sold
+        tests: [not_null]
+
+  - name: fct_fan_segments
+    description: >
+      Fan RFM segmentation — source of truth for Hightouch reverse ETL to Salesforce.
+    columns:
+      - name: contact_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_crm_contacts')
+              field: contact_id
+      - name: fan_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PLATINUM', 'GOLD', 'SILVER', 'BRONZE', 'PROSPECT']
+      - name: total_ticket_spend
+        tests: [not_null]
+      - name: games_attended_this_season
+        tests: [not_null]

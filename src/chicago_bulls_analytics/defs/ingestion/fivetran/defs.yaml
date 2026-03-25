@@ -1,0 +1,63 @@
+# Resources injected into every BullsFivetranIngestion asset:
+#   warehouse — required in ALL modes; demo mode writes mock rows to DuckDB,
+#               real mode lets FivetranAccountComponent handle the write.
+
+type: chicago_bulls_analytics.components.bulls_fivetran_ingestion.BullsFivetranIngestion
+
+attributes:
+  demo_mode: true
+  workspace:
+    account_id: "demo"  # replace with {{ env.FIVETRAN_ACCOUNT_ID }} in production
+    api_key:    "demo"  # replace with {{ env.FIVETRAN_API_KEY }}
+    api_secret: "demo"  # replace with {{ env.FIVETRAN_API_SECRET }}
+  connector_selector:
+    by_name:
+      - salesforce_crm
+  feed_name:        salesforce_contacts
+  warehouse_table:  salesforce_contacts
+  warehouse_schema: raw
+  demo_assets:
+    - key:        "raw/salesforce_contacts"
+      group_name: ingestion
+      kinds:      [fivetran, snowflake]
+      tags:
+        domain: fan-engagement
+        tier: raw
+        pii: "true"
+      owners:
+        - analytics-engineering@bulls.com
+      description: >
+        Fan and partner CRM records synced from Salesforce via Fivetran.
+        Includes season ticket holders, suite accounts, and sponsors.
+
+---
+
+type: chicago_bulls_analytics.components.bulls_fivetran_ingestion.BullsFivetranIngestion
+
+attributes:
+  demo_mode: true
+  workspace:
+    account_id: "demo"  # replace with {{ env.FIVETRAN_ACCOUNT_ID }} in production
+    api_key:    "demo"  # replace with {{ env.FIVETRAN_API_KEY }}
+    api_secret: "demo"  # replace with {{ env.FIVETRAN_API_SECRET }}
+  connector_selector:
+    by_name:
+      - ticketmaster_transactions
+  feed_name:        ticketmaster_transactions
+  warehouse_table:  ticketmaster_transactions
+  warehouse_schema: raw
+  demo_assets:
+    - key:        "raw/ticketmaster_transactions"
+      group_name: ingestion
+      kinds:      [fivetran, snowflake]
+      tags:
+        domain: ticketing
+        tier: raw
+        pii: "true"
+      owners:
+        - analytics-engineering@bulls.com
+      deps:
+        - "raw/salesforce_contacts"
+      description: >
+        Ticket purchase and resale transactions from Ticketmaster via Fivetran.
+        Joined to Salesforce contacts downstream for fan-level revenue attribution.

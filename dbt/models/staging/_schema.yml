@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_player_tracking
+    description: Cleaned Second Spectrum optical tracking events.
+    columns:
+      - name: tracking_id
+        tests: [not_null, unique]
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_game_schedule')
+              field: game_id
+      - name: player_id
+        tests: [not_null]
+      - name: period
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4]
+      - name: event_type
+        tests: [not_null]
+
+  - name: stg_injury_reports
+    description: Cleaned player injury/availability records.
+    columns:
+      - name: report_id
+        tests: [not_null, unique]
+      - name: player_id
+        tests: [not_null]
+      - name: report_date
+        tests: [not_null]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ACTIVE', 'QUESTIONABLE', 'DOUBTFUL', 'OUT', 'G-LEAGUE']
+      - name: is_available
+        tests: [not_null]
+
+  - name: stg_game_schedule
+    description: NBA game schedule for the Bulls.
+    columns:
+      - name: game_id
+        tests: [not_null, unique]
+      - name: game_date
+        tests: [not_null]
+      - name: home_team
+        tests: [not_null]
+      - name: away_team
+        tests: [not_null]
+
+  - name: stg_crm_contacts
+    description: Salesforce CRM fan and partner contacts.
+    columns:
+      - name: contact_id
+        tests: [not_null, unique]
+      - name: email
+        tests: [not_null, unique]
+      - name: account_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['season_ticket_holder', 'group_sales', 'suite_holder', 'sponsor']
+
+  - name: stg_ticket_sales
+    description: Ticketmaster ticket transactions.
+    columns:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: game_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_game_schedule')
+              field: game_id
+      - name: face_value
+        tests: [not_null]
+      - name: sale_price
+        tests: [not_null]
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['app', 'web', 'box_office', 'resale']

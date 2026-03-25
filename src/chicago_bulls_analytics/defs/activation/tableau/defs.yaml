@@ -1,0 +1,103 @@
+type: chicago_bulls_analytics.components.bulls_tableau_refresh.BullsTableauRefresh
+
+attributes:
+  demo_mode: true
+  workspace:
+    type: cloud
+    connected_app_client_id: "demo"    # replace with {{ env.TABLEAU_CLIENT_ID }} in production
+    connected_app_secret_id: "demo"    # replace with {{ env.TABLEAU_SECRET_ID }}
+    connected_app_secret_value: "demo" # replace with {{ env.TABLEAU_SECRET_VALUE }}
+    username: "demo@bulls.com"         # replace with {{ env.TABLEAU_USERNAME }}
+    site_name: chicagobulls
+    pod_name:  "10ax"
+  tableau_selector:
+    workbooks:
+      ids:
+        - game-perf-ds-001
+  enable_published_datasource_refresh: true
+  demo_assets:
+    - key:        tableau_game_performance
+      group_name: activation
+      kinds:      [tableau]
+      tags:
+        domain: player-performance
+        tier: activation
+      owners:
+        - analytics-engineering@bulls.com
+      deps:
+        - "marts/fct_game_stats"
+        - "marts/fct_player_performance"
+        - "marts/dim_players"
+        - "marts/dim_games"
+      description: >
+        Refreshes the 'Game Performance' Tableau datasource after dbt mart models
+        are rebuilt. Powers Coaching Dashboard, Player Efficiency, and Opponent Scouting.
+
+---
+
+type: chicago_bulls_analytics.components.bulls_tableau_refresh.BullsTableauRefresh
+
+attributes:
+  demo_mode: true
+  workspace:
+    type: cloud
+    connected_app_client_id: "demo"    # replace with {{ env.TABLEAU_CLIENT_ID }} in production
+    connected_app_secret_id: "demo"    # replace with {{ env.TABLEAU_SECRET_ID }}
+    connected_app_secret_value: "demo" # replace with {{ env.TABLEAU_SECRET_VALUE }}
+    username: "demo@bulls.com"         # replace with {{ env.TABLEAU_USERNAME }}
+    site_name: chicagobulls
+    pod_name:  "10ax"
+  tableau_selector:
+    workbooks:
+      ids:
+        - ticket-rev-ds-002
+  enable_published_datasource_refresh: true
+  demo_assets:
+    - key:        tableau_ticket_revenue
+      group_name: activation
+      kinds:      [tableau]
+      tags:
+        domain: ticketing
+        tier: activation
+      owners:
+        - analytics-engineering@bulls.com
+      deps:
+        - "marts/fct_ticket_revenue"
+        - "marts/dim_games"
+      description: >
+        Refreshes the 'Ticket Revenue' Tableau datasource. Powers Ticket Sales
+        Overview, Dynamic Pricing, and Section Performance dashboards.
+
+---
+
+type: chicago_bulls_analytics.components.bulls_tableau_refresh.BullsTableauRefresh
+
+attributes:
+  demo_mode: true
+  workspace:
+    type: cloud
+    connected_app_client_id: "demo"    # replace with {{ env.TABLEAU_CLIENT_ID }} in production
+    connected_app_secret_id: "demo"    # replace with {{ env.TABLEAU_SECRET_ID }}
+    connected_app_secret_value: "demo" # replace with {{ env.TABLEAU_SECRET_VALUE }}
+    username: "demo@bulls.com"         # replace with {{ env.TABLEAU_USERNAME }}
+    site_name: chicagobulls
+    pod_name:  "10ax"
+  tableau_selector:
+    workbooks:
+      ids:
+        - fan-360-ds-003
+  enable_published_datasource_refresh: true
+  demo_assets:
+    - key:        tableau_fan_360
+      group_name: activation
+      kinds:      [tableau]
+      tags:
+        domain: fan-engagement
+        tier: activation
+      owners:
+        - analytics-engineering@bulls.com
+      deps:
+        - "marts/fct_fan_segments"
+      description: >
+        Refreshes the 'Fan 360' Tableau datasource. Powers Fan Segmentation,
+        Season Ticket Holder Trends, and Sponsor ROI dashboards.

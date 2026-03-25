@@ -1,0 +1,7 @@
+locations:
+  - location_name: chicago_bulls_analytics
+    code_from:
+      package_name: chicago_bulls_analytics
+    build:
+      directory: .
+      registry: serverless

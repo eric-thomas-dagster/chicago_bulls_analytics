@@ -1,0 +1,87 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw landing tables populated by Dagster ingestion assets.
+      In demo mode these are DuckDB tables; in production they live in
+      Snowflake schema RAW (populated via Fivetran and S3 COPY INTO).
+    tables:
+      - name: player_tracking
+        description: >
+          Second Spectrum optical tracking data — player/ball positions,
+          velocity, and distance covered per possession, per game.
+        columns:
+          - name: tracking_id
+            description: Surrogate key (game_id + player_id + sequence)
+          - name: game_id
+          - name: player_id
+          - name: period
+          - name: game_clock
+          - name: x_position
+          - name: y_position
+          - name: speed_mph
+          - name: distance_ft
+          - name: event_type
+          - name: ingested_at
+
+      - name: injury_reports
+        description: >
+          Official NBA injury/availability reports (SFTP from team medical staff).
+        columns:
+          - name: report_id
+          - name: player_id
+          - name: report_date
+          - name: status
+            description: "Active | Questionable | Doubtful | Out | G-League"
+          - name: injury_type
+          - name: notes
+          - name: ingested_at
+
+      - name: game_schedule
+        description: NBA official schedule — home and away games for the season.
+        columns:
+          - name: game_id
+          - name: game_date
+          - name: home_team
+          - name: away_team
+          - name: arena
+          - name: tip_off_time
+          - name: season
+          - name: ingested_at
+
+      - name: salesforce_contacts
+        description: >
+          Fan and partner CRM records synced from Salesforce via Fivetran.
+          Includes season ticket holders, suite accounts, and sponsors.
+        columns:
+          - name: contact_id
+          - name: account_id
+          - name: first_name
+          - name: last_name
+          - name: email
+          - name: phone
+          - name: account_type
+            description: "season_ticket_holder | group_sales | suite_holder | sponsor"
+          - name: lifetime_value
+          - name: acquisition_date
+          - name: city
+          - name: state
+          - name: synced_at
+
+      - name: ticketmaster_transactions
+        description: >
+          Ticket purchase and resale transactions from Ticketmaster via Fivetran.
+        columns:
+          - name: transaction_id
+          - name: game_id
+          - name: contact_id
+          - name: section
+          - name: row_num
+          - name: seat_num
+          - name: face_value
+          - name: sale_price
+          - name: channel
+            description: "app | web | box_office | resale"
+          - name: purchased_at
+          - name: synced_at

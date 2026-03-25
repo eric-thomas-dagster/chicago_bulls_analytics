@@ -1,0 +1,23 @@
+name: 'chicago_bulls'
+version: '1.0.0'
+config-version: 2
+
+profile: 'chicago_bulls'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  chicago_bulls:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
