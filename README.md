@@ -52,6 +52,15 @@ dg dev
 
 Open http://localhost:3000 in your browser to see the project.
 
+## Deploying to Dagster+
+
+This project includes a GitHub Actions workflow for deploying to [Dagster+](https://dagster.io/plus) Serverless. On push to `main`, it deploys to production. On pull requests, it creates branch deployments.
+
+To activate deployments, set two secrets in your GitHub repo settings (`Settings > Secrets and variables > Actions`):
+
+1. **`DAGSTER_CLOUD_API_TOKEN`** — from your Dagster+ organization settings
+2. **`DAGSTER_CLOUD_ORGANIZATION_ID`** — your Dagster+ org ID
+
 ## Learn more
 
 To learn more about this template and Dagster in general:
